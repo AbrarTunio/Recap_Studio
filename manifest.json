@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Recap Studio: yearly video maker for Facebook pages",
+  "short_name": "Recap Studio",
+  "version": "1.2.0",
+  "description": "Free tool by CodePro. Pick dates, collect your own Facebook posts and photos, and get a ZIP and a recap video.",
+  "author": "CodePro",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Open Recap Studio"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "optional_host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*",
+    "https://openrouter.ai/*",
+    "https://api.anthropic.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "homepage_url": "https://codepro.com.pk"
+}

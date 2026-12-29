@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Recap Studio</title><meta name="viewport" content="width=device-width"><link rel="icon" href="icons/48.png"><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header><img src="icons/128.png" alt="" width="34" height="34"><b>Recap Studio</b><nav id="steps"><button data-go="1">1. Collect</button><button data-go="2">2. Review</button><button data-go="3">3. Look</button><button data-go="4">4. Create</button></nav><button id="aiBtn" class="quiet">AI helper: off</button></header>
+<main>
+<section data-step="1">
+  <h1>Choose your dates</h1>
+  <div class="dates"><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button class="quiet" data-range="year">This year</button><button class="quiet" data-range="last">Last year</button><button class="quiet" data-range="90">Last 90 days</button></div>
+  <h2>Where are the posts?</h2>
+  <div class="choices" role="radiogroup" aria-label="Source">
+    <label><input type="radio" name="src" value="live" checked><span><b>My Facebook page or profile</b>Reads your own posts in a Facebook window. Works for pages you manage and profiles in professional mode.</span></label>
+    <label><input type="radio" name="src" value="file"><span><b>Facebook export or saved ZIP</b>Works for every profile and page. Use Facebook's own download, or a ZIP you made here before.</span></label>
+  </div>
+  <div id="liveBox" class="help"><ol><li>In Facebook, <b>switch to the page or profile</b> you want. Only the active one is read.</li><li>Set Facebook's language to English while you collect.</li><li>Keep the Facebook window visible until it finishes.</li></ol><button class="primary" id="readPosts">Read posts</button> <button class="quiet" id="openFb">Open Facebook to switch</button></div>
+  <div id="fileBox" class="help" hidden><p>To get the file: Facebook → Settings → Accounts Centre → Your information and permissions → Download your information. Choose <b>Posts</b>, your dates, format <b>JSON</b> and high media quality. Several ZIP parts can be chosen together.</p><input type="file" id="zipIn" accept=".zip" multiple></div>
+</section>
+<section data-step="2" hidden>
+  <div class="bar"><div><h1>Review your activities</h1><p id="count"></p></div><div class="acts"><button class="quiet" id="tickAll">Tick all</button><button class="quiet" id="tickNone">Untick all</button><button class="quiet" id="aiRun" hidden>Improve with AI</button><button class="primary" id="getPhotos">Get photos</button><button class="primary" id="toLook">Continue</button></div></div>
+  <p class="note" id="reviewNote"></p>
+  <div id="list"></div>
+</section>
+<section data-step="3" hidden>
+  <h1>Set the look</h1>
+  <h2 id="hl">Layout</h2><div id="layouts" role="group" aria-labelledby="hl"></div>
+  <h2 id="ht">Colour theme</h2><div id="themes" role="group" aria-labelledby="ht"></div>
+  <h2>Words, logos and pictures</h2>
+  <div class="two"><div>
+    <label>Main heading<input id="heading" maxlength="60"></label>
+    <label>Name of your page, department or company<input id="line1" maxlength="80"></label>
+    <label>Second line (optional)<input id="line2" maxlength="90"></label>
+    <label>Closing words<input id="closing" maxlength="60" value="Thank You"></label>
+    <fieldset><legend>Do you want to add logos?</legend><label class="in"><input type="radio" name="logos" value="yes"> Yes</label><label class="in"><input type="radio" name="logos" value="no" checked> No</label>
+      <div id="logoBox" hidden><label>First logo<input type="file" id="logo1" accept="image/*"></label><label>Second logo (optional)<input type="file" id="logo2" accept="image/*"></label></div></fieldset>
+    <label>Opening picture, such as your building (optional)<input type="file" id="cover" accept="image/*"></label>
+    <fieldset id="viewBox"><legend>Adjust the opening picture</legend><p class="note">Drag the picture in the preview, or use the sliders. The same view is used at the end.</p>
+      <label class="sl">Zoom<input type="range" id="vZoom" min="0.3" max="3" step="0.01"></label><label class="sl">Left and right<input type="range" id="vX" min="0" max="1" step="0.005"></label><label class="sl">Up and down<input type="range" id="vY" min="0" max="1" step="0.005"></label><label class="sl">Brightness<input type="range" id="vLight" min="0.5" max="1.6" step="0.01"></label>
+      <div class="acts"><button type="button" class="quiet" id="vWhole">Show whole picture</button><button type="button" class="quiet" id="vFill">Fill the area</button><button type="button" class="quiet" id="vReset">Reset</button></div></fieldset>
+    <fieldset class="cols"><legend>Your own colours (optional)</legend><label>Main<input type="color" id="cMain" value="#34708e"></label><label>Titles<input type="color" id="cTitle" value="#2a1a6e"></label><label>Marker<input type="color" id="cAccent" value="#7ab028"></label></fieldset>
+  </div><div><canvas id="pv" width="960" height="540" aria-label="Preview of the video"></canvas><div class="pvnav"><button class="quiet" id="pvPrev">Previous</button><span id="pvN"></span><button class="quiet" id="pvNext">Next</button></div><button class="primary" id="toMake">Continue</button></div></div>
+</section>
+<section data-step="4" hidden>
+  <h1>Create your files</h1><p id="sum"></p>
+  <fieldset><legend>Music</legend><label class="in"><input type="radio" name="music" value="made" checked> Built-in track</label><label class="in"><input type="radio" name="music" value="own"> My own file</label><label class="in"><input type="radio" name="music" value="none"> No music</label><input type="file" id="musicIn" accept="audio/*" hidden></fieldset>
+  <label class="in" id="fullRow"><input type="checkbox" id="full" checked> Get full-size photos first (sharper, about 5 seconds a photo)</label>
+  <p class="acts"><button class="primary" id="mkVideo">Make video</button><button class="primary alt" id="mkZip">Make ZIP</button></p>
+  <div id="result"></div>
+</section>
+</main>
+<div id="busy" hidden role="status"><div class="track"><i id="fill"></i></div><span id="msg"></span><button class="quiet" id="stop">Stop</button></div>
+<div id="toast" role="alert" hidden><span></span><button class="quiet">Close</button></div>
+<dialog id="ai"><form method="dialog"><h1>AI helper (optional)</h1>
+  <p>Everything works without AI. If you add a model, it does two small jobs: it shortens the wording, and it picks and orders the photos.</p>
+  <label>Provider<select id="prov"></select></label>
+  <label id="keyRow">API key<input type="password" id="key" autocomplete="off"><a id="keyUrl" target="_blank" rel="noreferrer">Get a key</a></label>
+  <label id="urlRow">Address<input id="url" value="http://localhost:11434"></label>
+  <p id="ollamaHelp" class="note">Ollama blocks extensions until you allow them. Set <code>OLLAMA_ORIGINS=chrome-extension://*</code>, then restart Ollama.</p>
+  <button type="button" class="quiet" id="load">Connect and list models</button>
+  <label>Model<select id="model" disabled><option>Connect first</option></select></label>
+  <label class="in"><input type="checkbox" id="useWords" checked> Shorten titles and captions, and untick notices</label>
+  <label class="in"><input type="checkbox" id="usePhotos" checked> Choose and order photos (needs a model that sees pictures)</label>
+  <label class="in" id="remRow"><input type="checkbox" id="remember"> Remember the key on this computer</label>
+  <p class="note" id="aiNote"></p>
+  <div class="acts"><button type="button" class="quiet" id="aiOff">Turn off</button><button type="button" class="primary" id="aiSave" disabled>Use this model</button><button class="quiet">Close</button></div>
+</form></dialog>
+<footer><p><b>Recap Studio is a free tool, provided by CodePro.</b></p><p>Website: <a href="https://codepro.com.pk" target="_blank" rel="noopener">https://codepro.com.pk</a> &nbsp;|&nbsp; Contact: <a href="tel:+923330288555">0333-02-88-555</a></p><p>Your posts and photos stay on this computer unless you turn on an online AI model.</p></footer>
+<script type="module" src="js/app.js"></script></body></html>
